@@ -1,0 +1,11 @@
+*
+!app/
+!app/**/*.py
+!stub_calendar/
+!stub_calendar/main.py
+!migrations/
+!migrations/**/*.py
+!alembic.ini
+!requirements.txt
+!openapi.yaml
+**/__pycache__/
