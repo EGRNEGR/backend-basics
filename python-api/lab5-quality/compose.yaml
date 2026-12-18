@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        # TODO: condition: service_healthy
+    healthcheck:
+      # TODO: проверка GET /health без curl, например через python -c
+      #  с urllib.request, так как в python:3.12-slim curl не установлен
+
+  postgres:
+    image: postgres:18
+    environment:
+      # TODO: POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
+    ports:
+      - "5432:5432"
+    volumes:
+      # TODO: подключите именованный том к /var/lib/postgresql
+      #  (начиная с postgres:18 путь /var/lib/postgresql/data монтировать нельзя)
+    healthcheck:
+      # TODO: pg_isready с теми же именем пользователя и базой, что в environment
+
+volumes:
+  # TODO: объявите том, использованный выше
