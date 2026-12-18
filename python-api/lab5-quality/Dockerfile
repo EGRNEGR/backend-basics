@@ -1,13 +1,13 @@
-# TODO: базовый образ python:3.12-slim
+FROM python:3.12-slim
 
-# TODO: переменные окружения PYTHONDONTWRITEBYTECODE=1 и PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
 
-# TODO: рабочая папка /app
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
 
-# TODO: скопировать requirements.txt и поставить зависимости ДО копирования остального кода, чтобы кеш слоёв работал
+COPY . .
+RUN chmod +x entrypoint.sh
 
-# TODO: скопировать остальной код
-
-# TODO: EXPOSE 8000
-
-# TODO: сделать entrypoint.sh исполняемым и подключить его через ENTRYPOINT
+EXPOSE 8000
+ENTRYPOINT ["./entrypoint.sh"]
